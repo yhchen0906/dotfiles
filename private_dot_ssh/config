@@ -1,15 +1,15 @@
 Include config.local
 
 Host *
+  Compression yes
+  ControlMaster auto
+  ControlPath ~/.ssh/sockets/%r@%h:%p
+  ControlPersist yes
+  ForwardAgent yes
+  ForwardX11 yes
+  ForwardX11Trusted yes
   LogLevel ERROR
   SendEnv COLORTERM
   ServerAliveInterval 10
   StrictHostKeyChecking no
   UserKnownHostsFile /dev/null
-  Compression yes
-  ControlMaster auto
-  ControlPersist yes
-  ControlPath ~/.ssh/sockets/%r@%h:%p
-  ForwardAgent yes
-  ForwardX11 yes
-  ForwardX11Trusted yes

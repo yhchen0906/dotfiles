@@ -2,7 +2,7 @@
 #!/bin/sh
 uuid=$(gsettings get org.gnome.Ptyxis default-profile-uuid 2> /dev/null | xargs)
 
-[ -n "${uuid}" ] || exit
+[ -n "${uuid}" ] || exit 0
 
 dconf load /org/gnome/Ptyxis/ << EOF
 [/]

@@ -2,7 +2,7 @@
 #!/bin/sh
 uuid=$(gsettings get org.gnome.Terminal.ProfilesList default 2> /dev/null | xargs)
 
-[ -n "${uuid}" ] || exit
+[ -n "${uuid}" ] || exit 0
 
 dconf load /org/gnome/terminal/legacy/profiles:/ << EOF
 [:${uuid}]

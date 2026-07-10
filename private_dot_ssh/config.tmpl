@@ -2,9 +2,11 @@ Include config.local
 
 Host *
   Compression yes
+{{- if ne .chezmoi.os "windows" }}
   ControlMaster auto
   ControlPath ~/.ssh/sockets/%r@%h:%p
   ControlPersist yes
+{{- end }}
   ForwardAgent yes
   ForwardX11 yes
   ForwardX11Trusted yes
@@ -12,4 +14,8 @@ Host *
   SendEnv COLORTERM
   ServerAliveInterval 10
   StrictHostKeyChecking no
+{{- if ne .chezmoi.os "windows" }}
   UserKnownHostsFile /dev/null
+{{- else }}
+  UserKnownHostsFile NUL
+{{- end }}

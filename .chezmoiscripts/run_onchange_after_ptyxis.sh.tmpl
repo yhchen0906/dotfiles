@@ -1,0 +1,17 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+uuid=$(gsettings get org.gnome.Ptyxis default-profile-uuid 2> /dev/null | xargs)
+
+[ -n "${uuid}" ] || exit
+
+dconf load /org/gnome/Ptyxis/ << EOF
+[/]
+font-name='Monospace 14'
+scrollbar-policy='never'
+use-system-font=false
+
+[Profiles/${uuid}]
+limit-scrollback=false
+palette='dracula'
+EOF
+{{ end -}}

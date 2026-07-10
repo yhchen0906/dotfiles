@@ -1,0 +1,18 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+uuid=$(gsettings get org.gnome.Terminal.ProfilesList default 2> /dev/null | xargs)
+
+[ -n "${uuid}" ] || exit
+
+dconf load /org/gnome/terminal/legacy/profiles:/ << EOF
+[:${uuid}]
+font='Monospace 14'
+foreground-color='#F8F8F2'
+palette=['#262626', '#E356A7', '#42E66C', '#E4F34A', '#9B6BDF', '#E64747', '#75D7EC', '#EFA554', '#7A7A7A', '#FF79C6', '#50FA7B', '#F1FA8C', '#BD93F9', '#FF5555', '#8BE9FD', '#FFB86C']
+use-system-font=false
+use-theme-colors=false
+scrollback-unlimited=true
+background-color='#282A36'
+scrollbar-policy='never'
+EOF
+{{ end -}}

@@ -16,13 +16,13 @@ path = "./eza"
 [".local/share/zsh/functions/Completion/_eza"]
 type = "archive-file"
 url = {{ gitHubLatestReleaseAssetURL "eza-community/eza" "completions-*.tar.gz" | quote }}
-stripComponents = 3
+stripComponents = 2
 path = "_eza"
 
 [".local/share/man/man1/eza.1"]
 type = "archive-file"
 url = {{ gitHubLatestReleaseAssetURL "eza-community/eza" "man-*.tar.gz" | quote }}
-stripComponents = 3
+stripComponents = 2
 path = "eza.1"
 
 {{- end -}}

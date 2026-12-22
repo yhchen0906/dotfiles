@@ -3,3 +3,8 @@ umask 022
 path=("${HOME}/.local/bin" ${path})
 
 test -r "${ZDOTDIR}/.zprofile.local" && source "${_}"
+
+# NVM
+NVM_DIR="$HOME/.nvm"
+test -d "${NVM_DIR}" && export NVM_DIR
+test -s "${NVM_DIR}/nvm.sh" && . "${_}"

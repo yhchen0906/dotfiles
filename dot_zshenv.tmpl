@@ -1,5 +1,8 @@
 ZDOTDIR="${HOME}/.config/zsh"
 
+# NVM
+test -d "${HOME}/.nvm" && export NVM_DIR="${HOME}/.nvm"
+
 test -r "${ZDOTDIR}/.zshenv.local" && source ${_}
 
 {{ if stat "/etc/zsh/zshrc" -}}

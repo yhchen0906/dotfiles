@@ -1,7 +1,7 @@
 ZDOTDIR="${HOME}/.config/zsh"
 
 # NVM
-test -d "${HOME}/.nvm" && export NVM_DIR="${HOME}/.nvm"
+test -d "${HOME}/.nvm" && NVM_DIR="${_}" && export NVM_DIR
 
 test -r "${ZDOTDIR}/.zshenv.local" && source ${_}
 
